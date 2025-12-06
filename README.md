@@ -1,6 +1,6 @@
 # ML Trading Bot
 
-> Bot de trading algorithmique basé sur le Machine Learning, développé en 24h lors du **Hackathon Trading Algorithmique** (Décembre 2024).
+> Bot de trading algorithmique basé sur le Machine Learning, développé en 24h lors du **Hackathon Trading Algorithmique** (Décembre 2025).
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![NumPy](https://img.shields.io/badge/NumPy-Pure-green.svg)
