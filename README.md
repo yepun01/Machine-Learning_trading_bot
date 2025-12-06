@@ -1,6 +1,12 @@
 # ML Trading Bot
 
-Bot de trading algorithmique basé sur le Machine Learning, développé en 24h lors du **Hackathon Trading Algorithmique** (Décembre 2024).
+> Bot de trading algorithmique basé sur le Machine Learning, développé en 24h lors du **Hackathon Trading Algorithmique** (Décembre 2024).
+
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![NumPy](https://img.shields.io/badge/NumPy-Pure-green.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+---
 
 ## Contexte du Projet
 
@@ -21,21 +27,28 @@ Parmi les participants, j'ai terminé **5ème** en choisissant une approche **Ma
 
 ---
 
-## L'Approche
+## Performances
 
-Plutôt que de coder manuellement des règles de trading (moyennes mobiles, RSI, etc.), j'ai entraîné un **réseau de neurones** à apprendre directement les patterns prédictifs depuis les données historiques.
+<p align="center">
+  <img src="images/performance.png" alt="Performance du bot" width="100%">
+</p>
 
-### Pourquoi le Machine Learning ?
-
-1. **Capture de patterns non-linéaires** : Les marchés ont des dynamiques complexes qu'un simple "if/else" ne peut pas capturer
-2. **Adaptabilité** : Le modèle apprend ce qui fonctionne plutôt que d'appliquer des règles figées
-3. **Objectivité** : Pas de biais humain dans la sélection des indicateurs
+| Métrique | Valeur | Interprétation |
+|----------|--------|----------------|
+| **Sharpe Ratio** | ~4.0 | Excellent ratio rendement/risque |
+| **Max Drawdown** | ~7% | Perte maximale contenue |
+| **Précision globale** | 73-74% | Meilleur qu'un coin flip |
+| **Précision (haute conf.)** | 81% | Très fiable sur signaux forts |
 
 ---
 
-## Architecture Technique
+## Architecture du Modèle
 
-### Le Modèle
+<p align="center">
+  <img src="images/architecture.png" alt="Architecture du réseau" width="100%">
+</p>
+
+### Détails Techniques
 
 | Composant | Détail |
 |-----------|--------|
@@ -46,7 +59,19 @@ Plutôt que de coder manuellement des règles de trading (moyennes mobiles, RSI,
 
 L'implémentation en NumPy pur (sans PyTorch/TensorFlow) était un choix délibéré pour garantir la portabilité et éviter les dépendances lourdes.
 
-### Features d'Entrée (12 indicateurs)
+---
+
+## Stratégie d'Allocation
+
+<p align="center">
+  <img src="images/allocation.png" alt="Stratégie d'allocation" width="80%">
+</p>
+
+Le modèle produit une probabilité P ∈ [0,1] que le prix monte le lendemain. L'allocation est **graduelle** pour moduler le risque selon le niveau de confiance.
+
+---
+
+## Features d'Entrée (12 indicateurs)
 
 ```
 Momentum        : ret_1, ret_2, ret_3, ret_5 (returns multi-horizons)
@@ -57,31 +82,17 @@ Séquences       : consec_up, consec_down (jours consécutifs)
 Cross-Asset     : ret_1_a, z_a (signaux de l'autre actif)
 ```
 
-### Logique de Décision
-
-Le modèle produit une probabilité P ∈ [0,1] que le prix monte le lendemain :
-
-```python
-if P > 0.60:   allocation = 100%  # Très confiant haussier
-if P > 0.55:   allocation = 90%
-if P > 0.50:   allocation = 70%
-if P < 0.40:   allocation = 0%    # Très confiant baissier
-if P < 0.45:   allocation = 10%
-if P < 0.50:   allocation = 30%
-```
-
-Cette approche **graduelle** permet de moduler le risque selon le niveau de confiance du modèle.
-
 ---
 
-## Performances
+## L'Approche
 
-| Métrique | Valeur | Interprétation |
-|----------|--------|----------------|
-| **Sharpe Ratio** | ~4.0 | Excellent ratio rendement/risque |
-| **Max Drawdown** | ~7% | Perte maximale contenue |
-| **Précision globale** | 73-74% | Meilleur qu'un coin flip |
-| **Précision (haute conf.)** | 81% | Très fiable sur signaux forts |
+Plutôt que de coder manuellement des règles de trading (moyennes mobiles, RSI, etc.), j'ai entraîné un **réseau de neurones** à apprendre directement les patterns prédictifs depuis les données historiques.
+
+### Pourquoi le Machine Learning ?
+
+1. **Capture de patterns non-linéaires** : Les marchés ont des dynamiques complexes qu'un simple "if/else" ne peut pas capturer
+2. **Adaptabilité** : Le modèle apprend ce qui fonctionne plutôt que d'appliquer des règles figées
+3. **Objectivité** : Pas de biais humain dans la sélection des indicateurs
 
 ---
 
@@ -103,8 +114,8 @@ Le modèle ML a appris ces patterns automatiquement et les exploite de manière 
 ## Installation
 
 ```bash
-git clone https://github.com/votre-username/ml-trading-bot.git
-cd ml-trading-bot
+git clone https://github.com/yepun01/Machine-Learning_trading_bot.git
+cd Machine-Learning_trading_bot
 pip install -r requirements.txt
 ```
 
@@ -135,6 +146,7 @@ ml_trading_bot/
 ├── bot_trade.py      # Bot principal avec la logique de décision
 ├── ml_weights.py     # Poids du réseau de neurones entraîné
 ├── backtest.py       # Script de backtesting
+├── images/           # Visualisations
 ├── requirements.txt  # Dépendances (numpy, pandas)
 ├── LICENSE           # MIT License
 └── README.md
