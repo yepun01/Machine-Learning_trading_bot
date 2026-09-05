@@ -12,7 +12,7 @@
 
 ### Le Hackathon
 
-Ce projet a été réalisé dans le cadre d'un hackathon de trading algorithmique organisé en décembre 2024. L'objectif était de concevoir un bot capable de trader automatiquement sur deux actifs financiers simulés, en maximisant la performance tout en gérant le risque.
+Ce projet a été réalisé dans le cadre d'un hackathon de trading algorithmique organisé en décembre 2025. L'objectif était de concevoir un bot capable de trader automatiquement sur deux actifs financiers simulés, en maximisant la performance tout en gérant le risque.
 
 ### Le Défi
 
